@@ -45,7 +45,7 @@ public class UtilityBillingTest {
                         String name = input.nextLine();
 
                         System.out.print("Enter age: ");
-                        int age = Integer.parseInt(input.nextLine());
+                       int age = getValidAge(input);
 
                         System.out.print("Enter gender: ");
                         String gender = input.nextLine();
@@ -79,7 +79,7 @@ public class UtilityBillingTest {
                         String readerName = input.nextLine();
 
                         System.out.print("Enter age: ");
-                        int readerAge = Integer.parseInt(input.nextLine());
+                        int readerAge = getValidAge(input);
 
                         System.out.print("Enter gender: ");
                         String readerGender = input.nextLine();
@@ -209,4 +209,26 @@ public class UtilityBillingTest {
 
         input.close();
     }
+    private static int getValidAge(Scanner input) {
+
+    while (true) {
+
+        System.out.print("Enter age: ");
+
+        try {
+
+            int age = Integer.parseInt(input.nextLine());
+
+            if (age >= 0) {
+                return age;
+            }
+
+            System.out.println("Age cannot be negative!");
+
+        } catch (NumberFormatException e) {
+
+            System.out.println("Please enter a valid number!");
+        }
+    }
+}
 }

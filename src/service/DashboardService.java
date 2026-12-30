@@ -73,8 +73,7 @@ public void showDashboard(UserAccount user,
     String name = input.nextLine();
 
     System.out.print("Enter age: ");
-    int age = Integer.parseInt(input.nextLine());
-
+   int age = getValidAge(input);
     System.out.print("Enter gender: ");
     String gender = input.nextLine();
 
@@ -120,7 +119,7 @@ public void showDashboard(UserAccount user,
             String readerName = input.nextLine();
 
             System.out.print("Enter age: ");
-            int readerAge = Integer.parseInt(input.nextLine());
+           int readerAge = getValidAge(input);
 
             System.out.print("Enter gender: ");
             String readerGender = input.nextLine();
@@ -174,8 +173,7 @@ public void showDashboard(UserAccount user,
                     billingMonth
                 );
 
-                System.out.println("Reading recorded successfully!");
-
+               
             } catch (InvalidElectricityReadingException e) {
                 e.logError();
             }
@@ -247,7 +245,7 @@ else if (role.equals("METER_READER")) {
                 );
 
                 System.out.println(
-                    "Electricity reading recorded successfully!"
+                  
                 );
 
             } catch (InvalidElectricityReadingException e) {
@@ -338,5 +336,31 @@ else if (role.equals("CUSTOMER")) {
 }
         }
     }
+    private int getValidAge(Scanner input) {
+
+    while (true) {
+
+        System.out.print("Enter age: ");
+
+        try {
+
+            int age = Integer.parseInt(input.nextLine());
+
+            if (age >= 0) {
+                return age;
+            }
+
+            System.out.println(
+                "Invalid age! Age cannot be negative."
+            );
+
+        } catch (NumberFormatException e) {
+
+            System.out.println(
+                "Invalid input! Please enter a valid number."
+            );
+        }
+    }
+}
 }
 
